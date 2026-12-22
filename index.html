@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Courier Rate Calculator</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f6f8;
+            margin: 0;
+            padding: 30px;
+            color: #333;
+        }
+
+        .container {
+            max-width: 750px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+        }
+
+        h1 {
+            color: #183A35;
+            text-align: center;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #777;
+            margin-bottom: 30px;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 7px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 11px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            box-sizing: border-box;
+            font-size: 15px;
+        }
+
+        .dimension-group {
+            display: flex;
+            gap: 10px;
+        }
+
+        .dimension-group input {
+            width: 33.33%;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            background-color: #183A35;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            cursor: pointer;
+            margin-top: 12px;
+        }
+
+        button:hover {
+            background-color: #28564e;
+        }
+
+        .note {
+            color: #888;
+            font-size: 12px;
+            margin-top: 20px;
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>Courier Rate Calculator</h1>
+
+        <p class="subtitle">
+            快遞運費自動試算系統
+        </p>
+
+        <div class="form-group">
+            <label for="courier">Courier Company / 快遞公司</label>
+            <select id="courier">
+                <option value="">請選擇快遞公司</option>
+                <option value="DHL">DHL</option>
+                <option value="SF">SF Express</option>
+                <option value="UPS">UPS</option>
+                <option value="FedEx">FedEx</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="country">Destination Country / 目的國家</label>
+            <input type="text" id="country" placeholder="例如：United States">
+        </div>
+
+        <div class="form-group">
+            <label for="postcode">Postal Code / 郵遞區號</label>
+            <input type="text" id="postcode" placeholder="請輸入目的地郵遞區號">
+        </div>
+
+        <div class="form-group">
+            <label for="pieces">Number of Pieces / 件數</label>
+            <input type="number" id="pieces" min="1" placeholder="請輸入件數">
+        </div>
+
+        <div class="form-group">
+            <label for="weight">Actual Weight (KG) / 實重</label>
+            <input type="number" id="weight" min="0" step="0.01" placeholder="請輸入實際重量">
+        </div>
+
+        <div class="form-group">
+            <label>Dimensions (CM) / 尺寸</label>
+
+            <div class="dimension-group">
+                <input type="number" id="length" min="0" placeholder="長">
+                <input type="number" id="width" min="0" placeholder="寬">
+                <input type="number" id="height" min="0" placeholder="高">
+            </div>
+        </div>
+
+        <button type="button" id="calculateBtn">
+            Calculate / 開始試算
+        </button>
+
+        <p class="note">
+            Courier Rate Calculator | Internal Practice Version
+        </p>
+
+    </div>
+
+</body>
+</html>
